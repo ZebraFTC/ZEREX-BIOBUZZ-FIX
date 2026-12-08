@@ -72,7 +72,7 @@ public class scrimmage extends LinearOpMode {
 
 // Shooter control
             if (gamepad2.right_trigger > 0.2) {
-                shooter.setPower(-1.0);
+                shooter.setPower(-gamepad2.right_trigger);
             } else {
                 shooter.setPower(0);
             }

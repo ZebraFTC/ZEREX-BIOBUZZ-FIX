@@ -30,8 +30,8 @@ public class  ZerexBareBonesTele extends OpMode {
     Outtake shooter;
     Intake intake;
     Transfer transfer;
-    private GoBildaPinpointDriver pinpoint;
-    private Limelight3A limelight;
+  //  private GoBildaPinpointDriver pinpoint;
+//    private Limelight3A limelight;
     private boolean autoTargetEnabled = false;
     private boolean lastBumper2State = false;
     boolean shooterEnabled = false;
@@ -53,9 +53,9 @@ public class  ZerexBareBonesTele extends OpMode {
         DcMotor turnTableMotor = hardwareMap.dcMotor.get("turnTable");
         DcMotor Transfer = hardwareMap.dcMotor.get("transfer");
         DcMotor Intake = hardwareMap.dcMotor.get("intake");
-        DcMotor Shooter = hardwareMap.dcMotor.get("shooter");
+        DcMotorEx Shooter = hardwareMap.get(DcMotorEx.class, "shooter");
         Servo TurretServo = hardwareMap.servo.get("turretServo");
-        turret = new Turret(turnTableMotor,limelight,TurretServo);
+        turret = new Turret(turnTableMotor,TurretServo);
         transfer = new Transfer(Transfer);
         intake= new Intake(Intake);
         shooter = new Outtake(Shooter);
@@ -88,19 +88,25 @@ public class  ZerexBareBonesTele extends OpMode {
         else if (gamepad2.dpad_down){
             turret.bottom();
         }
-
-        boolean currentRightBumperState = gamepad2.right_bumper;
-        if (currentRightBumperState && !lastRightBumperState) {
-            shooterEnabled = !shooterEnabled;
+        if (gamepad2.right_stick_x>0.3){
+            turret.manualControl(-1);
+            //telemetry.addData();
         }
-        lastRightBumperState = currentRightBumperState;
-        if (shooterEnabled) {
-            shooter.shoot(-1);
-        } else {
+        else if(gamepad2.right_stick_x<0.3){
+            turret.manualControl(1);
+        }
+        else{
+            turret.stop();
+        }
+        //outtake
+        if (gamepad2.right_trigger>0.15){
+            shooter.shoot(gamepad2.right_trigger*-2400);
+        }
+        else{
             shooter.stop();
         }
         // --- Intake ---
-        if (gamepad2.right_trigger > 0.3) {
+        if (gamepad2.left_trigger > 0.3) {
             intake.intake();
             transfer.transfer();
         } else {

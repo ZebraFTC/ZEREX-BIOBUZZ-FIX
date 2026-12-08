@@ -9,8 +9,8 @@ public class Turret {
     DcMotor TurnTable;
     Limelight3A LimeLight;
     Servo TurretServo;
-    public static final int LOWER_LIMIT = -1000;
-    public static final int UPPER_LIMIT = 1000;
+    public static final int LOWER_LIMIT = -403;
+    public static final int UPPER_LIMIT = 403;
 
     public static final double TARGET_DEADBAND_DEGREES = 1.5;
 
@@ -21,13 +21,15 @@ public class Turret {
     private boolean lastTurnedRight = true;
     private boolean firstFrameOfTargeting = true;
 
-    public Turret(DcMotor TurnTable, Limelight3A LimeLight, Servo TurretServo) {
+    public Turret(DcMotor TurnTable, Servo TurretServo){
         this.TurnTable = TurnTable;
-        this.LimeLight = LimeLight;
+//        this.LimeLight = LimeLight;
         this.timer = new ElapsedTime();
 
         TurnTable.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        TurnTable.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         TurnTable.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        TurnTable.setDirection(DcMotor.Direction.REVERSE);
         this.timer.reset();
     }
     public void setSafePower(double power) {
@@ -35,14 +37,13 @@ public class Turret {
 
         if (currentPosition >= UPPER_LIMIT && power > 0) {
             TurnTable.setPower(0.0);
-        }
-        else if (currentPosition <= LOWER_LIMIT && power < 0) {
+        } else if (currentPosition <= LOWER_LIMIT && power < 0) {
             TurnTable.setPower(0.0);
-        }
-        else {
+        } else {
             TurnTable.setPower(power);
         }
     }
+
     public void manualControl(double power) {
         firstFrameOfTargeting = true;
 

@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 @Autonomous
 public class ZerexBareBonesAuto extends LinearOpMode {
@@ -17,13 +18,13 @@ public class ZerexBareBonesAuto extends LinearOpMode {
         frontRight = hardwareMap.get(DcMotor.class, "frontRight");
         backRight = hardwareMap.get(DcMotor.class, "backRight");
         backLeft = hardwareMap.get(DcMotor.class, "backLeft");
-        DcMotor Shooter = hardwareMap.dcMotor.get("shooter");
+        DcMotorEx Shooter = hardwareMap.get(DcMotorEx.class, "shooter");
         drive = new MecanumDrive(frontLeft, frontRight, backLeft, backRight);
         shooter = new Outtake(Shooter);
 
         waitForStart();
         if (opModeIsActive()) {
-            shooter.shoot(-1);
+            shooter.shoot(-2400);
             sleep(2000);
             shooter.stop();
             drive.targetDrive(700, 700, 700, 700, 0.6);
