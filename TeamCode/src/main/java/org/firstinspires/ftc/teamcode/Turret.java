@@ -25,7 +25,7 @@ public class Turret {
         this.TurnTable = TurnTable;
 //        this.LimeLight = LimeLight;
         this.timer = new ElapsedTime();
-
+        this.TurretServo = TurretServo;
         TurnTable.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         TurnTable.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         TurnTable.setMode(DcMotor.RunMode.RUN_USING_ENCODER);

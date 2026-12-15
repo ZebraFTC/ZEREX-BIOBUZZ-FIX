@@ -27,13 +27,13 @@ public class ZerexBareBonesAuto extends LinearOpMode {
             shooter.shoot(-2400);
             sleep(2000);
             shooter.stop();
-            drive.targetDrive(700, 700, 700, 700, 0.6);
+            drive.targetDrive(-700, 700, -700, 700, 0.6);
             double startTime = getRuntime();
             while (opModeIsActive() && drive.isBusy() && (getRuntime() - startTime < 5.0)) {
                 idle();
             }
             drive.stopMotors();
-            drive.targetDrive(700, -700, -700, 700, 0.6);
+            drive.targetDrive(-700, -700, 700, 700, 0.6);
             startTime = getRuntime();
             while (opModeIsActive() && drive.isBusy() && (getRuntime() - startTime < 5.0)) {
                 idle();

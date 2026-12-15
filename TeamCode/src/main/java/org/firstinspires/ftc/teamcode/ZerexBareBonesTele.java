@@ -48,8 +48,8 @@ public class  ZerexBareBonesTele extends OpMode {
         frontRight = hardwareMap.dcMotor.get("frontRight");
         backRight = hardwareMap.dcMotor.get("backRight");
         backLeft = hardwareMap.dcMotor.get("backLeft");
-        backLeft.setDirection(DcMotorSimple.Direction.REVERSE);
         frontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+        backLeft.setDirection(DcMotorSimple.Direction.REVERSE);
         DcMotor turnTableMotor = hardwareMap.dcMotor.get("turnTable");
         DcMotor Transfer = hardwareMap.dcMotor.get("transfer");
         DcMotor Intake = hardwareMap.dcMotor.get("intake");
@@ -75,32 +75,41 @@ public class  ZerexBareBonesTele extends OpMode {
             turn = SLOW_SPEED * gamepad1.right_stick_x;
         }
 
-        frontLeft.setPower(drive + turn + strafe);
-        frontRight.setPower(drive - turn - strafe); //
-        backLeft.setPower(drive + turn - strafe); //
-        backRight.setPower(drive - turn + strafe); //
+        double denominator = Math.max(Math.abs(drive) + Math.abs(strafe) + Math.abs(turn), 1.0);
+        frontLeft.setPower((drive + turn + strafe) / denominator);
+        frontRight.setPower((drive - turn - strafe) / denominator);
+        backLeft.setPower((drive + turn - strafe) / denominator);
+        backRight.setPower((drive - turn + strafe) / denominator);
+
         if (gamepad2.dpad_up){
             turret.top();
+            telemetry.addData("Hood Target", "TOP (1.0)");
         }
         else if (gamepad2.dpad_left || gamepad2.dpad_right){
             turret.middle();
+            telemetry.addData("Hood Target", "MIDDLE (0.5)");
         }
         else if (gamepad2.dpad_down){
             turret.bottom();
+            telemetry.addData("Hood Target", "BOTTOM (0.0)");
         }
+        telemetry.addData("Servo Position", turret.TurretServo.getPosition());
         if (gamepad2.right_stick_x>0.3){
-            turret.manualControl(-1);
+            turret.manualControl(0.5);
             //telemetry.addData();
         }
-        else if(gamepad2.right_stick_x<0.3){
-            turret.manualControl(1);
+        else if(gamepad2.right_stick_x<-0.3){
+            turret.manualControl(-0.5);
         }
         else{
             turret.stop();
         }
         //outtake
         if (gamepad2.right_trigger>0.15){
-            shooter.shoot(gamepad2.right_trigger*-2400);
+            shooter.shoot(-2200);
+        }
+        else if (gamepad2.b){
+           shooter.shoot(500);
         }
         else{
             shooter.stop();
@@ -136,6 +145,6 @@ public class  ZerexBareBonesTele extends OpMode {
         else{
             transfer.stop();
         }
-
+        telemetry.update();
     }
 }
