@@ -40,15 +40,37 @@ public class pedroAutoZerex extends LinearOpMode {
         return sequential(
                 follow(follower, path1()),
                 waitMs(500),
-                instant(()->shooter.shoot(-2200)),
-                waitMs(1000),
+                instant(()->shooter.shoot(-2400)),
+                waitMs(2000),
                 parallel(
                         instant(() -> intake.intake()),
                         instant(()->transfer.transfer())),
-                waitMs(3000),
+                waitMs(100),
+                instant(()->intake.stop()),
+                instant(()->transfer.stop()),
+                waitMs(1500),
+                parallel(
+                        instant(() -> intake.intake()),
+                        instant(()->transfer.transfer())),
+                waitMs(100),
+                instant(()->intake.stop()),
+                instant(()->transfer.stop()),
+                waitMs(1500),
+                parallel(
+                        instant(() -> intake.intake()),
+                        instant(()->transfer.transfer())),
+                waitMs(100),
+                instant(()->intake.stop()),
+                instant(()->transfer.stop()),
+                waitMs(1500),
+                parallel(
+                        instant(() -> intake.intake()),
+                        instant(()->transfer.transfer())),
+                waitMs(100),
                 instant(()->shooter.stop()),
                 instant(()->intake.stop()),
                 instant(()->transfer.stop()),
+                waitMs(500),
                 follow(follower, penStroke())
         );
     }
